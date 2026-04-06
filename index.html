@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Pulse | My Universe</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+KR:wght@300;500&display=swap');
+
+        :root {
+            --space-black: #020408;
+            --nebula-purple: #4831d4;
+            --accent-gold: #fdbb2d;
+            --danger-red: #ff416c;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            /* 신비로운 우주 배경: 애니메이션 그라데이션 */
+            background: linear-gradient(-45deg, #020408, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            padding: 60px 20px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        h1 { 
+            font-size: 3rem; 
+            margin: 0; 
+            background: linear-gradient(to right, #fff, var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(253, 187, 45, 0.3);
+        }
+
+        /* 내비게이션 */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover { border-color: var(--accent-gold); }
+        .tab-btn.active {
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 0 15px var(--accent-gold);
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px 50px; }
+        .content-section { display: none; animation: slideUp 0.6s ease-out; }
+        .content-section.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 카드 스타일 */
+        .glass-card {
+            background: var(--glass);
+            border-radius: 25px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .media-container img, .media-container iframe {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* 소행성 리스트 */
+        .neo-item {
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 10px;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge { padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; }
+        .danger { background: var(--danger-red); }
+        .safe { background: #2ecc71; }
+
+        /* 생일 입력창 */
+        .birthday-input-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        input[type="date"] {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: #fff;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+
+        .action-btn {
+            padding: 10px 25px;
+            background: var(--nebula-purple);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>COSMIC PULSE</h1>
+    <p>당신의 시선이 닿는 곳, 우주의 맥박</p>
+</header>
+
+<nav>
+    <button class="tab-btn active" onclick="switchTab('tab-today', this)">TODAY</button>
+    <button class="tab-btn" onclick="switchTab('tab-birthday', this)">BIRTHDAY</button>
+    <button class="tab-btn" onclick="switchTab('tab-neo', this)">ASTEROIDS</button>
+</nav>
+
+<div class="container">
+    <section id="tab-today" class="content-section active">
+        <div id="today-content" class="glass-card"></div>
+    </section>
+
+    <section id="tab-birthday" class="content-section">
+        <div class="glass-card">
+            <div class="birthday-input-box">
+                <h2>🎂 당신이 태어난 날의 우주는?</h2>
+                <input type="date" id="birth-date" min="1995-06-16">
+                <button class="action-btn" onclick="loadBirthdayPhoto()">탐사 시작</button>
+                <p style="font-size: 0.8rem; color: #aaa; margin-top: 10px;">* NASA 데이터는 1995년 6월 16일부터 존재합니다.</p>
+            </div>
+            <div id="birthday-display"></div>
+        </div>
+    </section>
+
+    <section id="tab-neo" class="content-section">
+        <div class="glass-card">
+            <h2>☄️ 실시간 근접 소행성 탐지</h2>
+            <div id="neo-display"></div>
+        </div>
+    </section>
+</div>
+
+<script>
+    const API_KEY = 'KY7p6iZptih34BiLFekynzMpempgQPrB3O68ptWd';
+
+    function switchTab(id, btn) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // 공통 APOD 로드 함수
+    async function getAPOD(date = '', targetId) {
+        const target = document.getElementById(targetId);
+        target.innerHTML = '<p>우주 데이터를 수신 중입니다...</p>';
+        try {
+            const url = `https://api.nasa.gov/planetary/apod?api_key=${API_KEY}${date ? '&date='+date : ''}`;
+            const res = await fetch(url);
+            const data = await res.json();
+
+            target.innerHTML = `
+                <div class="media-container">
+                    ${data.media_type === 'video' ? `<iframe src="${data.url}" height="400" frameborder="0"></iframe>` : `<img src="${data.url}">`}
+                </div>
+                <h2 style="color:var(--accent-gold)">${data.title}</h2>
+                <p style="line-height:1.7; font-weight:300;">${data.explanation}</p>
+                <p style="font-size:0.8rem; opacity:0.6;">Date: ${data.date} | © ${data.copyright || 'NASA'}</p>
+            `;
+        } catch (e) {
+            target.innerHTML = '<p>해당 날짜의 데이터를 찾을 수 없거나 API 호출 제한에 걸렸습니다.</p>';
+        }
+    }
+
+    // 생일 전용 로직
+    function loadBirthdayPhoto() {
+        const date = document.getElementById('birth-date').value;
+        if(!date) return alert('날짜를 선택해 주세요!');
+        getAPOD(date, 'birthday-display');
+    }
+
+    // 소행성 로직 (오늘 날짜 기준)
+    async function loadNEO() {
+        const display = document.getElementById('neo-display');
+        try {
+            // 현재 날짜 가져오기 (YYYY-MM-DD)
+            const today = new Error().stack ? new Date().toISOString().split('T')[0] : '2024-05-20'; 
+            const res = await fetch(`https://api.nasa.gov/neo/rest/v1/feed?start_date=${today}&end_date=${today}&api_key=${API_KEY}`);
+            const data = await res.json();
+            const list = data.near_earth_objects[today] || [];
+
+            display.innerHTML = list.map(obj => `
+                <div class="neo-item">
+                    <div>
+                        <strong>${obj.name}</strong><br>
+                        <small>거리: ${Math.round(obj.close_approach_data[0].miss_distance.kilometers).toLocaleString()}km</small>
+                    </div>
+                    <span class="badge ${obj.is_potentially_hazardous_asteroid ? 'danger' : 'safe'}">
+                        ${obj.is_potentially_hazardous_asteroid ? '위험' : '안전'}
+                    </span>
+                </div>
+            `).join('');
+        } catch (e) {
+            display.innerHTML = '<p>소행성 정보를 가져올 수 없습니다.</p>';
+        }
+    }
+
+    // 초기 실행
+    getAPOD('', 'today-content');
+    loadNEO();
+</script>
+
+</body>
+</html>
